@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Take Quiz</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container">
+    <h1>Quiz Time!</h1>
+    <form th:action="@{'/submit/' + ${quizId}}" method="post" class="quiz-form">
+        <div th:each="question, iterStat : ${questions}" class="question-card">
+            <h3 th:text="${iterStat.count + '. ' + question.questionTitle}"></h3>
+            <div class="options">
+                <!-- Option 1 -->
+                <div>
+                    <input type="radio"
+                           th:id="'option_' + ${question.id} + '_1'"
+                           th:name="'response_' + ${question.id}"
+                           th:value="${question.option1}">
+                    <label th:for="'option_' + ${question.id} + '_1'"
+                           th:text="${question.option1}"></label>
+                </div>
+
+                <!-- Option 2 -->
+                <div>
+                    <input type="radio"
+                           th:id="'option_' + ${question.id} + '_2'"
+                           th:name="'response_' + ${question.id}"
+                           th:value="${question.option2}">
+                    <label th:for="'option_' + ${question.id} + '_2'"
+                           th:text="${question.option2}"></label>
+                </div>
+
+                <!-- Option 3 -->
+                <div>
+                    <input type="radio"
+                           th:id="'option_' + ${question.id} + '_3'"
+                           th:name="'response_' + ${question.id}"
+                           th:value="${question.option3}">
+                    <label th:for="'option_' + ${question.id} + '_3'"
+                           th:text="${question.option3}"></label>
+                </div>
+
+                <!-- Option 4 -->
+                <div>
+                    <input type="radio"
+                           th:id="'option_' + ${question.id} + '_4'"
+                           th:name="'response_' + ${question.id}"
+                           th:value="${question.option4}">
+                    <label th:for="'option_' + ${question.id} + '_4'"
+                           th:text="${question.option4}"></label>
+                </div>
+            </div>
+        </div>
+        <button type="submit" class="btn">Submit Quiz</button>
+    </form>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

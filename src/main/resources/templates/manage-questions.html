@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Questions</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container">
+    <h1>Question Bank</h1>
+    
+    <!-- Error Messages -->
+    <div th:if="${error}" class="alert alert-error">
+        <p th:text="${error}">Error message</p>
+    </div>
+    
+    <div class="add-question-section">
+        <h2>Add New Question</h2>
+        <form th:action="@{/add-question}" method="post" class="question-form">
+            <div class="form-group">
+                <label for="questionTitle">Question:</label>
+                <textarea id="questionTitle" name="questionTitle" required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="option1">Option 1:</label>
+                <input type="text" id="option1" name="option1" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="option2">Option 2:</label>
+                <input type="text" id="option2" name="option2" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="option3">Option 3:</label>
+                <input type="text" id="option3" name="option3" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="option4">Option 4:</label>
+                <input type="text" id="option4" name="option4" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="rightAnswer">Correct Answer:</label>
+                <input type="text" id="rightAnswer" name="rightAnswer" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="difficultyLevel">Difficulty Level:</label>
+                <select id="difficultyLevel" name="difficultyLevel" required>
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="category">Category:</label>
+                <select id="category" name="category" required>
+                    <option value="Java">Java</option>
+                    <option value="Python">Python</option>
+                    <option value="SQL">SQL</option>
+                    <option value="Spring">Spring</option>
+                    <option value="Docker">Docker</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn">Add Question</button>
+        </form>
+    </div>
+    
+    <div class="questions-list">
+        <h2>Existing Questions</h2>
+        <div th:if="${questions != null and !questions.empty}" class="questions-grid">
+            <div th:each="question : ${questions}" class="question-card">
+                <h3 th:text="${question.questionTitle}">Question Title</h3>
+                <p><strong>Category:</strong> <span th:text="${question.category}">Category</span></p>
+                <p><strong>Difficulty:</strong> <span th:text="${question.difficultyLevel}">Difficulty</span></p>
+                <div class="options">
+                    <p><strong>Options:</strong></p>
+                    <ul>
+                        <li th:text="${question.option1}">Option 1</li>
+                        <li th:text="${question.option2}">Option 2</li>
+                        <li th:text="${question.option3}">Option 3</li>
+                        <li th:text="${question.option4}">Option 4</li>
+                    </ul>
+                </div>
+                <p><strong>Correct Answer:</strong> <span th:text="${question.rightAnswer}">Answer</span></p>
+            </div>
+        </div>
+        <div th:if="${questions == null or questions.empty}" class="no-questions">
+            <p>No questions available. Add some questions to get started!</p>
+        </div>
+    </div>
+    
+    <div class="actions">
+        <a href="/" class="btn">Back to Home</a>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html> 

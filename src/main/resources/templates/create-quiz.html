@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Quiz</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container">
+    <h1>Create a New Quiz</h1>
+    
+    <!-- Error/Success Messages -->
+    <div th:if="${error}" class="alert alert-error">
+        <p th:text="${error}">Error message</p>
+    </div>
+    
+    <div th:if="${message}" class="alert alert-success">
+        <p th:text="${message}">Success message</p>
+    </div>
+    
+    <div class="card">
+        <form th:action="@{/create}" method="post" th:object="${quizDto}" class="form">
+            <div class="form-group">
+                <label for="title">Quiz Title:</label>
+                <input type="text" id="title" th:field="*{title}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="category">Category:</label>
+                <select id="category" th:field="*{category}" required>
+                    <option value="">Select a category</option>
+                    <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}">Category</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="numQ">Number of Questions:</label>
+                <input type="number" id="numQ" th:field="*{numQ}" min="1" max="20" required>
+            </div>
+            
+            <button type="submit" class="btn">Create Quiz</button>
+        </form>
+    </div>
+    
+    <div class="actions">
+        <a href="/" class="btn">Back to Home</a>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

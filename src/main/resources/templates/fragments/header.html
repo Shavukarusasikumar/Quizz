@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Application</title>
+</head>
+
+<body>
+    <header th:fragment="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="/" class="nav-logo">Brain Quiz</a>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="/" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/create" class="nav-link">Create Quiz</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/manage" class="nav-link">Manage Questions</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+</body>
+
+</html>
